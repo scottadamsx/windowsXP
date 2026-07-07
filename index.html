@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Windows XP</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='6' height='6' fill='%23f65314'/%3E%3Crect x='9' y='1' width='6' height='6' fill='%237cbb00'/%3E%3Crect x='1' y='9' width='6' height='6' fill='%2300a1f1'/%3E%3Crect x='9' y='9' width='6' height='6' fill='%23ffbb00'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- Boot / welcome screen -->
+  <div id="boot" class="boot-screen">
+    <div class="boot-logo">
+      <div class="xp-flag">
+        <span class="q1"></span><span class="q2"></span><span class="q3"></span><span class="q4"></span>
+      </div>
+      <div class="boot-brand"><b>Microsoft</b><span>Windows<sup>xp</sup></span></div>
+    </div>
+    <div class="boot-bar"><div class="boot-bar-inner"><i></i><i></i><i></i></div></div>
+    <div class="boot-copyright">Copyright © Microsoft Corporation</div>
+  </div>
+
+  <!-- Desktop -->
+  <div id="desktop" class="desktop hidden">
+    <svg class="bliss" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2d6fd6"/>
+          <stop offset="0.28" stop-color="#4a8ee6"/>
+          <stop offset="0.5" stop-color="#75b1ef"/>
+          <stop offset="0.66" stop-color="#a9d2f4"/>
+          <stop offset="0.74" stop-color="#d8ecf9"/>
+        </linearGradient>
+        <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#b6dd5c"/>
+          <stop offset="0.18" stop-color="#88c23f"/>
+          <stop offset="0.45" stop-color="#5da62d"/>
+          <stop offset="0.75" stop-color="#3f8b23"/>
+          <stop offset="1" stop-color="#2f7a1c"/>
+        </linearGradient>
+        <radialGradient id="sun" cx="0.72" cy="0.62" r="0.55">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+          <stop offset="0.4" stop-color="#eaf5fb" stop-opacity="0.5"/>
+          <stop offset="1" stop-color="#eaf5fb" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="hilllight" cx="0.42" cy="0.15" r="0.7">
+          <stop offset="0" stop-color="#d3ec7e" stop-opacity="0.85"/>
+          <stop offset="0.5" stop-color="#a6d456" stop-opacity="0.35"/>
+          <stop offset="1" stop-color="#a6d456" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="11"/>
+        </filter>
+        <filter id="soft2" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="6"/>
+        </filter>
+      </defs>
+      <!-- sky -->
+      <rect width="1000" height="640" fill="url(#sky)"/>
+      <rect width="1000" height="640" fill="url(#sun)"/>
+      <!-- clouds -->
+      <g fill="#ffffff" filter="url(#soft)">
+        <ellipse cx="800" cy="300" rx="150" ry="40" opacity="0.85"/>
+        <ellipse cx="700" cy="330" rx="120" ry="30" opacity="0.7"/>
+        <ellipse cx="880" cy="250" rx="90" ry="26" opacity="0.6"/>
+        <ellipse cx="180" cy="150" rx="120" ry="26" opacity="0.55"/>
+        <ellipse cx="330" cy="120" rx="80" ry="18" opacity="0.4"/>
+        <ellipse cx="560" cy="230" rx="70" ry="16" opacity="0.4"/>
+        <ellipse cx="60" cy="300" rx="110" ry="30" opacity="0.5"/>
+      </g>
+      <g fill="#ffffff" filter="url(#soft2)">
+        <ellipse cx="760" cy="315" rx="70" ry="14" opacity="0.7"/>
+        <ellipse cx="150" cy="330" rx="60" ry="12" opacity="0.55"/>
+      </g>
+      <!-- hills -->
+      <path d="M0,380 C120,338 260,330 430,362 C620,398 800,436 1000,430 L1000,640 L0,640 Z" fill="url(#hill)"/>
+      <path d="M0,380 C120,338 260,330 430,362 C620,398 800,436 1000,430 L1000,470 C800,470 620,432 430,398 C260,366 120,372 0,412 Z" fill="url(#hilllight)"/>
+      <!-- soft grass texture bands -->
+      <path d="M0,415 C200,388 480,420 720,452 C840,468 940,470 1000,468 L1000,500 C900,502 760,494 600,470 C400,440 180,432 0,452 Z" fill="#4e9e2b" opacity="0.35"/>
+    </svg>
+    <canvas id="bliss-canvas" class="bliss-canvas" width="400" height="256"></canvas>
+    <div id="icon-layer" class="icon-layer"></div>
+    <div id="selection-box" class="selection-box hidden"></div>
+    <div id="window-layer" class="window-layer"></div>
+  </div>
+
+  <!-- Desktop right-click menu -->
+  <div id="desktop-menu" class="context-menu hidden">
+    <div class="ctx-item" data-action="new-icon"><span class="ctx-ico">📄</span>New Icon…</div>
+    <div class="ctx-sep"></div>
+    <div class="ctx-item" data-action="arrange"><span class="ctx-ico">▦</span>Arrange Icons</div>
+    <div class="ctx-item" data-action="refresh"><span class="ctx-ico">⟳</span>Refresh</div>
+    <div class="ctx-sep"></div>
+    <div class="ctx-item" data-action="properties"><span class="ctx-ico">🎨</span>Properties</div>
+  </div>
+
+  <!-- Icon right-click menu -->
+  <div id="icon-menu" class="context-menu hidden">
+    <div class="ctx-item" data-action="open"><span class="ctx-ico">📂</span>Open</div>
+    <div class="ctx-sep"></div>
+    <div class="ctx-item" data-action="rename"><span class="ctx-ico">✏️</span>Rename</div>
+    <div class="ctx-item" data-action="delete"><span class="ctx-ico">🗑️</span>Delete</div>
+  </div>
+
+  <!-- Start menu -->
+  <div id="start-menu" class="start-menu hidden">
+    <div class="start-header">
+      <div class="start-avatar">😊</div>
+      <div class="start-username">HaseGaudi</div>
+    </div>
+    <div class="start-body">
+      <div class="start-left">
+        <div class="sm-item" data-app="about"><span class="sm-ico">🌐</span><div class="sm-txt"><b>Internet</b><small>HaseGaudi Explorer</small></div></div>
+        <div class="sm-item" data-app="mail"><span class="sm-ico">✉️</span><div class="sm-txt"><b>E-mail</b><small>Outlook Express</small></div></div>
+        <div class="sm-sep"></div>
+        <div class="sm-item" data-app="notepad"><span class="sm-ico">📝</span><div class="sm-txt"><b>Notepad</b></div></div>
+        <div class="sm-item" data-app="paint"><span class="sm-ico">🎨</span><div class="sm-txt"><b>Paint</b></div></div>
+        <div class="sm-item" data-app="minesweeper"><span class="sm-ico">💣</span><div class="sm-txt"><b>Minesweeper</b></div></div>
+        <div class="sm-item" data-app="mycomputer"><span class="sm-ico">🖥️</span><div class="sm-txt"><b>My Computer</b></div></div>
+        <div class="sm-item" data-app="new-icon"><span class="sm-ico">➕</span><div class="sm-txt"><b>Add Desktop Icon…</b></div></div>
+        <div class="sm-all">All Programs <span class="sm-arrow">▸</span></div>
+      </div>
+      <div class="start-right">
+        <div class="smr-item" data-app="mycomputer"><span>🖥️</span>My Computer</div>
+        <div class="smr-item" data-app="mydocs"><span>📁</span>My Documents</div>
+        <div class="smr-item" data-app="mydocs"><span>🖼️</span>My Pictures</div>
+        <div class="smr-item" data-app="mydocs"><span>🎵</span>My Music</div>
+        <div class="smr-sep"></div>
+        <div class="smr-item" data-app="controlpanel"><span>⚙️</span>Control Panel</div>
+        <div class="smr-item" data-app="about"><span>❓</span>Help and Support</div>
+        <div class="smr-item" data-app="search"><span>🔍</span>Search</div>
+        <div class="smr-item" data-app="run"><span>▶️</span>Run…</div>
+      </div>
+    </div>
+    <div class="start-footer">
+      <div class="sf-btn" data-action="logoff"><span>🔒</span>Log Off</div>
+      <div class="sf-btn" data-action="shutdown"><span>⏻</span>Turn Off Computer</div>
+    </div>
+  </div>
+
+  <!-- Taskbar -->
+  <div id="taskbar" class="taskbar hidden">
+    <button id="start-button" class="start-button">
+      <span class="sb-flag"><i class="q1"></i><i class="q2"></i><i class="q3"></i><i class="q4"></i></span>
+      <span class="sb-text">start</span>
+    </button>
+    <div id="task-buttons" class="task-buttons"></div>
+    <div class="tray">
+      <span class="tray-ico" title="Volume">🔊</span>
+      <span class="tray-ico" title="Network">📶</span>
+      <span id="clock" class="clock">12:00 PM</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
